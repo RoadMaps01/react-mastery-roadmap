@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React — Complete Beginner to Mastery | An Interactive Roadmap</title>
+<meta name="description" content="A 182-day, day-by-day roadmap from zero (HTML/CSS/JS) through React mastery — with the best YouTube channels and official docs at every step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root, [data-theme="dark"]{
+  --bg: #0B1220;
+  --bg-soft: #0E1626;
+  --surface: #131B2E;
+  --surface-2: #182642;
+  --surface-hover: #1C2B4A;
+  --border: #23324f;
+  --border-soft: #1a2740;
+  --text: #E9EDF5;
+  --text-dim: #9AA7C0;
+  --text-faint: #647089;
+  --gold: #F0AC3D;
+  --gold-soft: rgba(240,172,61,0.14);
+  --gold-line: rgba(240,172,61,0.4);
+  --teal: #3FD0C9;
+  --teal-soft: rgba(63,208,201,0.14);
+  --green: #6EE7A0;
+  --green-soft: rgba(110,231,160,0.14);
+  --shadow: 0 20px 50px -20px rgba(0,0,0,0.55);
+  --contour: rgba(63,208,201,0.07);
+  --scrim: rgba(6,10,18,0.72);
+}
+[data-theme="light"]{
+  --bg: #F2F4F8;
+  --bg-soft: #EAEEF5;
+  --surface: #FFFFFF;
+  --surface-2: #F6F8FC;
+  --surface-hover: #EEF2FA;
+  --border: #DCE2ED;
+  --border-soft: #E7EBF3;
+  --text: #131B2E;
+  --text-dim: #4C5872;
+  --text-faint: #7C879E;
+  --gold: #A66909;
+  --gold-soft: rgba(166,105,9,0.10);
+  --gold-line: rgba(166,105,9,0.35);
+  --teal: #0E8A82;
+  --teal-soft: rgba(14,138,130,0.10);
+  --green: #178049;
+  --green-soft: rgba(23,128,73,0.10);
+  --shadow: 0 20px 50px -25px rgba(30,40,70,0.25);
+  --contour: rgba(14,138,130,0.06);
+  --scrim: rgba(240,243,250,0.8);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s ease, color .25s ease;
+}
+h1,h2,h3,h4{
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.mono{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+a{ color: var(--teal); }
+button{ font-family: inherit; }
+:focus-visible{ outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+.wrap{ max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px){ .wrap{ padding: 0 16px; } }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header{
+  position: sticky; top:0; z-index: 50;
+  background: var(--scrim);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header-inner{
+  display:flex; align-items:center; gap:16px;
+  padding: 12px 24px;
+  max-width: 1180px; margin: 0 auto;
+}
+.brand{ display:flex; align-items:center; gap:9px; font-family:'Space Grotesk'; font-weight:600; font-size:15px; white-space:nowrap; }
+.brand-mark{ width:20px;height:20px; flex:none; }
+.header-nav{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1; }
+.header-nav::-webkit-scrollbar{ display:none; }
+.nav-pill{
+  font-size:12.5px; font-family:'JetBrains Mono'; white-space:nowrap;
+  padding:6px 11px; border-radius:20px; border:1px solid var(--border);
+  background: transparent; color: var(--text-dim); cursor:pointer;
+  transition: all .15s ease;
+}
+.nav-pill:hover{ color:var(--text); border-color: var(--teal); }
+.nav-pill.is-current{ color: var(--bg); background: var(--teal); border-color: var(--teal); }
+.header-progress{ display:flex; align-items:center; gap:8px; flex:none; }
+.progress-ring-label{ font-family:'JetBrains Mono'; font-size:12px; color:var(--text-dim); white-space:nowrap; }
+.mini-bar{ width:60px; height:6px; border-radius:4px; background: var(--surface-2); overflow:hidden; border:1px solid var(--border); }
+.mini-bar > span{ display:block; height:100%; background: linear-gradient(90deg,var(--gold),var(--teal)); width:0%; transition: width .4s ease; }
+.theme-toggle{
+  flex:none; width:34px;height:34px; border-radius:50%; border:1px solid var(--border);
+  background: var(--surface); color: var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.theme-toggle svg{ width:16px;height:16px; }
+@media (max-width: 780px){
+  .header-nav{ display:none; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{ position:relative; overflow:hidden; padding: 56px 0 20px; }
+.contour-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; opacity:1; }
+.hero-inner{ position:relative; z-index:1; }
+.eyebrow{
+  font-family:'JetBrains Mono'; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+  color: var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+}
+.eyebrow::before{ content:""; width:26px; height:1px; background: var(--teal); }
+.hero h1{
+  font-size: clamp(30px, 5vw, 52px); line-height:1.06; max-width: 15ch;
+  margin-bottom:18px;
+}
+.hero h1 .accent{ color: var(--gold); }
+.hero-sub{ color: var(--text-dim); font-size: 17px; max-width: 62ch; margin-bottom: 8px; }
+.hero-pace{ color: var(--text-faint); font-size: 13.5px; max-width: 62ch; margin-bottom:28px; }
+
+.stat-row{
+  display:grid; grid-template-columns: repeat(4,1fr); gap:1px;
+  background: var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden;
+  margin-bottom: 44px; max-width: 720px;
+}
+.stat{ background: var(--surface); padding: 16px 18px; }
+.stat .num{ font-family:'JetBrains Mono'; font-size: 22px; color: var(--gold); font-weight:600; }
+.stat .lbl{ font-size:11.5px; color: var(--text-faint); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+@media (max-width: 640px){
+  .stat-row{ grid-template-columns: repeat(2,1fr); }
+  .stat{ padding:14px; }
+}
+
+/* ---- trail map ---- */
+.trailmap-wrap{ margin: 0 0 8px; }
+.trailmap-svg{ width:100%; height:auto; display:block; overflow:visible; }
+.trail-path-bg{ fill:none; stroke: var(--border); stroke-width:3; stroke-dasharray: 1 10; stroke-linecap:round; }
+.trail-path-fg{ fill:none; stroke: var(--gold); stroke-width:3; stroke-linecap:round; filter: drop-shadow(0 0 6px var(--gold-line)); transition: stroke-dashoffset .6s ease; }
+.trail-node{ cursor:pointer; }
+.trail-node circle.ring{ fill: var(--surface); stroke: var(--border); stroke-width:2; transition: all .25s ease; }
+.trail-node.is-complete circle.ring{ stroke: var(--green); fill: var(--green-soft); }
+.trail-node.is-current circle.ring{ stroke: var(--gold); fill: var(--gold-soft); }
+.trail-node.is-current circle.pulse{ animation: pulse 2.4s ease-in-out infinite; }
+.trail-node text{ font-family:'JetBrains Mono'; }
+.trail-node .camp-name{ font-family:'Space Grotesk'; font-weight:600; fill: var(--text); font-size:14px; }
+.trail-node .camp-days{ fill: var(--text-faint); font-size:10.5px; }
+.trail-node .camp-pct{ fill: var(--gold); font-size:11px; font-weight:600; }
+.trail-node:hover circle.ring{ stroke: var(--teal); }
+.trail-marker{ transition: transform .6s ease; }
+.trail-marker circle{ fill: var(--gold); stroke: var(--bg); stroke-width:3; }
+@keyframes pulse{
+  0%,100%{ opacity:.55; r:15; }
+  50%{ opacity:0; r:24; }
+}
+
+.quickrefs{ display:flex; flex-wrap:wrap; gap:8px; margin: 28px 0 8px; }
+.quickref-label{ font-family:'JetBrains Mono'; font-size:11.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.08em; width:100%; margin-bottom:4px; }
+.qr-pill{
+  font-size:12.5px; padding:6px 12px; border-radius:20px; border:1px solid var(--border);
+  color: var(--text-dim); text-decoration:none; transition: all .15s ease; background: var(--surface);
+}
+.qr-pill:hover{ color: var(--text); border-color: var(--teal); }
+
+/* ============================================================
+   PHASE SECTIONS
+   ============================================================ */
+main{ padding-bottom: 60px; }
+.phase{ padding: 60px 0 10px; border-top: 1px solid var(--border-soft); scroll-margin-top: 76px; }
+.phase-head{ display:flex; align-items:flex-start; gap:20px; margin-bottom: 30px; flex-wrap:wrap; }
+.phase-badge{
+  font-family:'JetBrains Mono'; font-size:13px; color: var(--bg); background: var(--gold);
+  width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  flex:none; font-weight:600;
+}
+.phase-titles{ flex:1; min-width:240px; }
+.phase-camp{ font-family:'JetBrains Mono'; font-size:11.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--teal); margin-bottom:4px; }
+.phase-titles h2{ font-size: clamp(22px,3vw,30px); margin-bottom:6px; }
+.phase-tagline{ color: var(--text-dim); font-size:15px; max-width:56ch; }
+.phase-meta{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; font-family:'JetBrains Mono'; font-size:12.5px; color:var(--text-faint); flex:none; }
+.phase-meta .range{ color: var(--text-dim); }
+.phase-progress-pill{ display:flex; align-items:center; gap:7px; padding:5px 10px; border-radius:20px; border:1px solid var(--border); }
+.phase-progress-pill .bar{ width:64px; height:5px; border-radius:3px; background:var(--surface-2); overflow:hidden; }
+.phase-progress-pill .bar > span{ display:block; height:100%; background: var(--gold); width:0%; transition: width .4s ease; }
+
+.phase-overview{ display:grid; grid-template-columns: 1.1fr 1.5fr; gap:22px; margin-bottom:36px; }
+@media (max-width: 900px){ .phase-overview{ grid-template-columns:1fr; } }
+
+.panel{ background: var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 22px; }
+.panel h3{ font-size:13px; text-transform:uppercase; letter-spacing:.08em; color: var(--text-faint); margin-bottom:14px; font-family:'JetBrains Mono'; font-weight:600; }
+.concept-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.concept-list li{ display:flex; gap:10px; font-size:14.5px; color: var(--text); }
+.concept-list li::before{ content:""; flex:none; width:6px; height:6px; margin-top:7px; border-radius:50%; background: var(--teal); }
+
+.res-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+@media (max-width: 560px){ .res-grid{ grid-template-columns:1fr; } }
+.res-card{
+  display:block; padding:12px 14px; border-radius:10px; border:1px solid var(--border);
+  background: var(--surface-2); text-decoration:none; transition: all .15s ease;
+}
+.res-card:hover{ border-color: var(--teal); background: var(--surface-hover); transform: translateY(-1px); }
+.res-card .res-title{ color: var(--text); font-size:13.5px; font-weight:600; display:block; margin-bottom:3px; line-height:1.3; }
+.res-card .res-creator{ color: var(--text-faint); font-size:12px; }
+
+.proj-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin-bottom:20px; }
+@media (max-width: 900px){ .proj-grid{ grid-template-columns:1fr; } }
+.proj-card{ background: var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; }
+.proj-card .proj-tag{ font-family:'JetBrains Mono'; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color: var(--gold); margin-bottom:8px; display:block; }
+.proj-card h4{ font-size:15.5px; margin-bottom:8px; }
+.proj-card p{ font-size:13.5px; color: var(--text-dim); margin:0; line-height:1.55; }
+
+.checkpoint{
+  background: linear-gradient(135deg, var(--teal-soft), transparent 60%), var(--surface);
+  border:1px solid var(--border); border-left:3px solid var(--teal); border-radius:12px;
+  padding:18px 20px; margin-bottom: 6px;
+}
+.checkpoint .cp-label{ font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color: var(--teal); margin-bottom:8px; display:block; }
+.checkpoint p{ margin:0; font-size:14.5px; color: var(--text); line-height:1.6; }
+
+/* ---- weeks accordion ---- */
+.weeks{ display:flex; flex-direction:column; gap:10px; margin-top: 8px; }
+.week{ border:1px solid var(--border); border-radius:12px; background: var(--surface); overflow:hidden; }
+.week-header{
+  width:100%; display:flex; align-items:center; gap:14px; padding:14px 18px; background:none; border:none;
+  cursor:pointer; text-align:left; color:var(--text);
+}
+.week-header:hover{ background: var(--surface-hover); }
+.week-num{ font-family:'JetBrains Mono'; font-size:12.5px; color: var(--text-faint); flex:none; width:58px; }
+.week-theme{ font-size:14.5px; font-weight:500; flex:1; min-width:120px; }
+.week-range{ font-family:'JetBrains Mono'; font-size:11.5px; color: var(--text-faint); flex:none; display:none; }
+.week-pct{ font-family:'JetBrains Mono'; font-size:12px; color:var(--gold); flex:none; width:38px; text-align:right; }
+.chev{ flex:none; color: var(--text-faint); transition: transform .2s ease; }
+.week.is-open .chev{ transform: rotate(180deg); }
+@media (min-width:560px){ .week-range{ display:block; } }
+
+.week-body{ display:none; padding: 4px 10px 12px; border-top:1px solid var(--border-soft); }
+.week.is-open .week-body{ display:block; }
+.day-row{
+  display:flex; align-items:flex-start; gap:12px; padding:9px 10px; border-radius:8px; cursor:pointer;
+}
+.day-row:hover{ background: var(--surface-2); }
+.day-check{ margin-top:3px; flex:none; width:16px; height:16px; accent-color: var(--gold); cursor:pointer; }
+.day-num{ font-family:'JetBrains Mono'; font-size:12px; color: var(--text-faint); flex:none; width:52px; margin-top:1px; }
+.day-focus{ font-size:13.8px; color: var(--text-dim); line-height:1.5; flex:1; }
+.day-row.is-done .day-focus{ color: var(--text-faint); text-decoration: line-through; text-decoration-color: var(--border); text-decoration-thickness:1.5px; }
+.day-row.is-done .day-num{ color: var(--green); }
+.day-kind{ flex:none; font-family:'JetBrains Mono'; font-size:9.5px; text-transform:uppercase; letter-spacing:.06em; padding:2px 7px; border-radius:10px; margin-top:2px; height:fit-content; }
+.kind-learn{ color: var(--teal); background: var(--teal-soft); }
+.kind-build{ color: var(--gold); background: var(--gold-soft); }
+.kind-review{ color: var(--text-faint); background: var(--surface-2); border:1px solid var(--border); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{ border-top:1px solid var(--border-soft); padding: 40px 0 60px; }
+.footer-inner{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+.footer-note{ font-size:13.5px; color: var(--text-faint); max-width: 52ch; line-height:1.6; }
+.footer-note strong{ color: var(--text-dim); }
+.reset-btn{
+  font-family:'JetBrains Mono'; font-size:12px; color: var(--text-faint); background:none;
+  border:1px solid var(--border); border-radius:20px; padding:7px 14px; cursor:pointer;
+}
+.reset-btn:hover{ color: var(--text); border-color: var(--teal); }
+
+.loading-screen{ position:fixed; inset:0; background:var(--bg); z-index:100; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono'; color:var(--text-faint); font-size:13px; transition: opacity .3s ease; }
+.loading-screen.hide{ opacity:0; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">loading roadmap…</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none"><path d="M4 18 L9 9 L13 14 L20 4" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="4" r="2" fill="var(--gold)"/></svg>
+      <span>React, Composed</span>
+    </div>
+    <nav class="header-nav" id="headerNav" aria-label="Phase navigation"></nav>
+    <div class="header-progress">
+      <span class="progress-ring-label mono"><span id="overallPct">0</span>% complete</span>
+      <div class="mini-bar"><span id="overallBar"></span></div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="contour-bg" id="contourBg" viewBox="0 0 1200 480" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">An interactive, day-by-day roadmap</div>
+    <h1>React — Complete Beginner to <span class="accent">Mastery</span></h1>
+    <p class="hero-sub" id="heroSub"></p>
+    <p class="hero-pace mono" id="heroPace"></p>
+
+    <div class="stat-row" id="statRow"></div>
+
+    <div class="trailmap-wrap">
+      <svg class="trailmap-svg" id="trailmap" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trail map of the five learning phases"></svg>
+    </div>
+
+    <div class="quickrefs" id="quickrefs"></div>
+  </div>
+</section>
+
+<main id="phasesRoot" class="wrap"></main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p class="footer-note">Built for one specific goal: <strong>go from knowing nothing to genuinely mastering React</strong>, in order, with proof of work at every step. Your progress is saved automatically in this browser as you check off days.</p>
+    <button class="reset-btn" id="resetBtn">↺ Reset all progress</button>
+  </div>
+</footer>
+
+<script id="roadmap-data" type="application/json">{"meta":{"title":"React — Complete Beginner to Mastery","generated":"2026-08-16"},"stats":{"total_days":182,"total_weeks":26,"total_phases":5,"total_projects":14,"hours_per_day":"2–5","duration_label":"~6 months","pace_note":"Paced at ~2–3 focused hours a day, 6 days a week, with 1 review day — stretch it out or compress it, the sequence matters more than the calendar."},"phases":[{"id":"prerequisites","num":0,"name":"Prerequisites","camp":"Trailhead","tagline":"Everything React assumes you already know — HTML, CSS, and real JavaScript.","week_start":1,"week_end":5,"day_start":1,"day_end":35,"time_commitment":"5 weeks · ~2 hrs/day","concepts":["HTML structure & semantics","CSS fundamentals — box model, Flexbox, Grid, responsive design","JavaScript fundamentals — variables, functions, control flow","Arrays, objects & the array methods React leans on constantly (map/filter/reduce)","The DOM & events","Modern JavaScript (ES6+) — destructuring, spread/rest, modules, arrow functions","Asynchronous JavaScript — Promises, async/await, the Fetch API","Git, the terminal & npm/Node.js basics"],"resources":[{"title":"Responsive Web Design Certification","creator":"freeCodeCamp","url":"https://www.freecodecamp.org/learn/responsive-web-design/"},{"title":"CSS Tutorials (Flexbox, Grid & more)","creator":"Kevin Powell · YouTube","url":"https://www.youtube.com/@KevinPowell"},{"title":"Modern JavaScript Tutorial","creator":"The Net Ninja · YouTube","url":"https://www.youtube.com/@NetNinja"},{"title":"JavaScript Guide","creator":"MDN Web Docs","url":"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"},{"title":"JavaScript Algorithms and Data Structures","creator":"freeCodeCamp","url":"https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/"}],"projects":[{"title":"Personal Portfolio Site (HTML + CSS)","desc":"A multi-page, fully responsive portfolio built with semantic HTML and Flexbox/Grid — no frameworks, no JavaScript yet."},{"title":"Prerequisites Capstone: Vanilla-JS Data App","desc":"A weather or quotes app that fetches from a real public API with fetch()/async-await and updates the DOM — everything React will later do for you, done by hand once so you understand it."}],"checkpoint":"You can build a responsive multi-page layout from scratch, comfortably use array methods (map/filter/reduce) and destructuring, fetch data from a real API with async/await, and use Git to commit and push your work."},{"id":"beginner","num":1,"name":"Beginner React","camp":"Foothills","tagline":"Components, props, state — the core mental model.","week_start":6,"week_end":9,"day_start":36,"day_end":63,"time_commitment":"4 weeks · ~2–3 hrs/day","concepts":["JSX & function components","Props — passing data down","State with useState","Event handling in React","Conditional rendering & rendering lists (keys)","Controlled forms","useEffect basics — fetching data, loading/error states","Project setup with Vite (not Create React App — it's deprecated)"],"resources":[{"title":"Learn React — Quick Start","creator":"Official React Docs (react.dev)","url":"https://react.dev/learn"},{"title":"React JS Tutorial for Beginners","creator":"Codevolution · YouTube","url":"https://www.youtube.com/@Codevolution"},{"title":"React Crash Course","creator":"Traversy Media · YouTube","url":"https://www.youtube.com/@TraversyMedia"},{"title":"React Simplified","creator":"Web Dev Simplified · YouTube","url":"https://www.youtube.com/@WebDevSimplified"},{"title":"Getting Started with React","creator":"MDN Web Docs","url":"https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started"}],"projects":[{"title":"Static Component Library","desc":"Product/profile cards built purely with components and props — no state yet, just composition."},{"title":"Interactive Todo List","desc":"Add, remove, toggle, and filter tasks — your first real useState-driven app."},{"title":"Beginner Capstone: Recipe or Movie Search App","desc":"A multi-view app that fetches real API data, with loading/error states, deployed live to Vercel or Netlify."}],"checkpoint":"You can build a multi-component app from scratch, manage state with useState, fetch data with useEffect and handle loading/error states, render lists correctly with keys, and deploy a working app live."},{"id":"intermediate","num":2,"name":"Intermediate React","camp":"Ridgeline","tagline":"Real apps — routing, real data, real state, real tests.","week_start":10,"week_end":15,"day_start":64,"day_end":105,"time_commitment":"6 weeks · ~3 hrs/day","concepts":["useRef, useContext & useReducer","Custom hooks — extracting reusable logic","Client-side routing with React Router","Modern data fetching with TanStack Query","Forms at scale — React Hook Form + schema validation","Global state with Zustand — and the 2026 state-management decision tree","Component testing with Vitest + React Testing Library"],"resources":[{"title":"Managing State","creator":"Official React Docs (react.dev)","url":"https://react.dev/learn/managing-state"},{"title":"React Router — Official Docs","creator":"reactrouter.com","url":"https://reactrouter.com/"},{"title":"TanStack Query — Official Docs","creator":"tanstack.com","url":"https://tanstack.com/query/latest"},{"title":"Zustand","creator":"pmndrs (GitHub)","url":"https://github.com/pmndrs/zustand"},{"title":"React 19 Tutorial Series","creator":"The Net Ninja · YouTube","url":"https://www.youtube.com/@NetNinja"}],"projects":[{"title":"Themed, Multi-Page App","desc":"Your Beginner capstone rebuilt with React Router and a Context-powered dark/light theme toggle."},{"title":"Cart / Favorites Feature with Zustand","desc":"A shopping-cart or favorites system with persistent, well-scoped global state."},{"title":"Intermediate Capstone: Notes or Storefront App","desc":"Routing, TanStack Query data fetching, Zustand global state, React Hook Form, and a real Vitest + RTL test suite for the core flows."}],"checkpoint":"You can build a multi-page app with real routing, fetch and cache server data properly with TanStack Query instead of raw useEffect, choose the right home for a piece of state (local/context/global/URL), and write meaningful component tests."},{"id":"advanced","num":3,"name":"Advanced React","camp":"High Camp","tagline":"Performance, TypeScript, real patterns, and your first framework.","week_start":16,"week_end":21,"day_start":106,"day_end":147,"time_commitment":"6 weeks · ~3–4 hrs/day","concepts":["Why components re-render, and performance optimization (memo/useMemo/useCallback)","The React Compiler","Code-splitting & Suspense","TypeScript with React","Advanced component patterns — compound components, portals, error boundaries","Accessibility (a11y) — semantics, keyboard nav, testing with axe","Next.js fundamentals — App Router, Server Components, Server Actions"],"resources":[{"title":"Using TypeScript","creator":"Official React Docs (react.dev)","url":"https://react.dev/learn/typescript"},{"title":"Learn Next.js","creator":"Official Next.js Docs","url":"https://nextjs.org/learn"},{"title":"Vitest — Official Docs","creator":"vitest.dev","url":"https://vitest.dev/"},{"title":"React Testing Library — Official Docs","creator":"testing-library.com","url":"https://testing-library.com/docs/react-testing-library/intro/"},{"title":"React Design Patterns","creator":"Patterns.dev","url":"https://www.patterns.dev/react"}],"projects":[{"title":"Performance Audit & Fix","desc":"Profile your Intermediate capstone with React DevTools, find a real re-render problem, and fix it — documented with before/after numbers."},{"title":"Compound-Component UI Kit Piece","desc":"A reusable Tabs, Accordion, or Modal built as a composable, accessible API — the kind of component real design systems ship."},{"title":"Advanced Capstone: TypeScript + Next.js App","desc":"A rebuilt piece of your work on the Next.js App Router — Server Components, Server Actions, typed end-to-end, tested, and deployed."}],"checkpoint":"You can explain why a component re-rendered and fix it, write and type a React app in TypeScript without fighting the compiler, build an accessible compound component, and explain what Server Components change about the React mental model."},{"id":"mastery","num":4,"name":"Mastery","camp":"Summit","tagline":"Full-stack, production-grade, and genuinely dangerous.","week_start":22,"week_end":26,"day_start":148,"day_end":182,"time_commitment":"5 weeks · ~3–5 hrs/day","concepts":["Full-stack Next.js — databases (Prisma/Drizzle), auth, file uploads","React internals — the Virtual DOM, reconciliation & Fiber, hooks under the hood","Design systems & component libraries at scale","Production readiness — monitoring, Core Web Vitals, CI/CD","Open-source contribution","Portfolio, technical writing & career readiness"],"resources":[{"title":"App Router — Official Docs","creator":"Next.js","url":"https://nextjs.org/docs/app"},{"title":"React Compiler","creator":"Official React Docs (react.dev)","url":"https://react.dev/learn/react-compiler"},{"title":"Deployment Docs","creator":"Vercel","url":"https://vercel.com/docs"},{"title":"Open Source Guide","creator":"opensource.guide","url":"https://opensource.guide/"},{"title":"Learn — Performance & Core Web Vitals","creator":"web.dev (Google)","url":"https://web.dev/"}],"projects":[{"title":"Database-Backed Feature","desc":"A real feature (comments, likes, saved items) added to your Advanced capstone, backed by Prisma/Drizzle and Next.js Server Actions."},{"title":"Mini Design System","desc":"A small, documented set of production-quality components — buttons, inputs, layout primitives — with variants and consistent tokens."},{"title":"Mastery Capstone: Full-Stack Production App","desc":"A complete, deployed, monitored, documented application of your choosing — your proof of work, written up as a public case study."}],"checkpoint":"You can ship a full-stack Next.js app with a real database and auth, explain how React reconciles and re-renders under the hood, set up CI for a frontend repo, and point to public proof of work — a live app, a merged PR, and a portfolio."}],"weeks":[{"week":1,"phase":"prerequisites","label":"Week 1","theme":"HTML Foundations","days":[{"day":1,"focus":"What building a website actually involves. HTML document structure, tags, and elements.","kind":"learn"},{"day":2,"focus":"Text & semantic HTML — headings, paragraphs, lists, and semantic tags (header/nav/main/footer/article/section).","kind":"learn"},{"day":3,"focus":"Links, images, and forms — inputs, labels, and buttons.","kind":"learn"},{"day":4,"focus":"Tables and forms, deep dive — validation attributes and accessibility basics (alt text, labels).","kind":"learn"},{"day":5,"focus":"HTML best practices — basic ARIA, SEO meta tags, and validating your markup.","kind":"learn"},{"day":6,"focus":"Build & apply: a multi-page personal portfolio HTML skeleton — no styling yet.","kind":"build"},{"day":7,"focus":"Review & rest: rebuild Monday–Friday's pages from memory; journal.","kind":"review"}]},{"week":2,"phase":"prerequisites","label":"Week 2","theme":"CSS Fundamentals","days":[{"day":8,"focus":"CSS syntax, selectors, and specificity — how the cascade actually works.","kind":"learn"},{"day":9,"focus":"The box model — margin, border, padding, and box-sizing.","kind":"learn"},{"day":10,"focus":"Colors, typography, and units — px, %, rem, em, vh/vw.","kind":"learn"},{"day":11,"focus":"Flexbox — the mental model: main axis, cross axis, and the properties that control them.","kind":"learn"},{"day":12,"focus":"Flexbox in practice — build a navbar, a card row, and a centered layout.","kind":"learn"},{"day":13,"focus":"Build & apply: style your portfolio with Flexbox (follow along with Kevin Powell's Flexbox playlist).","kind":"build"},{"day":14,"focus":"Review & rest: redo Monday–Friday's layouts from memory; journal.","kind":"review"}]},{"week":3,"phase":"prerequisites","label":"Week 3","theme":"CSS Grid, Responsive Design & JS Intro","days":[{"day":15,"focus":"CSS Grid — the mental model: grid-template-columns/rows and gap.","kind":"learn"},{"day":16,"focus":"Grid in practice — build a responsive photo gallery or dashboard layout.","kind":"learn"},{"day":17,"focus":"Responsive design — media queries, mobile-first CSS, and testing real breakpoints.","kind":"learn"},{"day":18,"focus":"JavaScript intro — variables (let/const), data types, and operators.","kind":"learn"},{"day":19,"focus":"Functions & control flow — if/else, loops, declarations vs. expressions.","kind":"learn"},{"day":20,"focus":"Build & apply: make your portfolio fully responsive across mobile, tablet, and desktop.","kind":"build"},{"day":21,"focus":"Review & rest: journal on what “thinking responsively” means now.","kind":"review"}]},{"week":4,"phase":"prerequisites","label":"Week 4","theme":"JavaScript Core","days":[{"day":22,"focus":"Arrays & array methods — map, filter, reduce, forEach. These matter enormously for React.","kind":"learn"},{"day":23,"focus":"Objects — properties, methods, and the basics of the `this` keyword.","kind":"learn"},{"day":24,"focus":"The DOM — selecting elements and changing content/styles with JavaScript.","kind":"learn"},{"day":25,"focus":"Events — addEventListener, event objects, and event delegation.","kind":"learn"},{"day":26,"focus":"ES6+ essentials — destructuring, spread/rest, template literals, arrow functions.","kind":"learn"},{"day":27,"focus":"Build & apply: an interactive vanilla-JS project (to-do list or quiz app) using everything so far.","kind":"build"},{"day":28,"focus":"Review & rest: work through Web Dev Simplified's JS fundamentals videos for anything shaky; journal.","kind":"review"}]},{"week":5,"phase":"prerequisites","label":"Week 5","theme":"Async JS, Tooling & the Capstone","days":[{"day":29,"focus":"Modules — import/export, and why they matter for React's component model.","kind":"learn"},{"day":30,"focus":"Asynchronous JavaScript — callbacks, Promises, .then()/.catch().","kind":"learn"},{"day":31,"focus":"async/await and the Fetch API — calling a real public API and rendering the result.","kind":"learn"},{"day":32,"focus":"Git & GitHub — init, add, commit, push, and why every React project starts this way.","kind":"learn"},{"day":33,"focus":"Terminal basics & npm/Node.js — running scripts, installing packages, package.json.","kind":"learn"},{"day":34,"focus":"Build & apply: Prerequisites Capstone — a vanilla-JS weather/quotes app fetching from a real API.","kind":"build"},{"day":35,"focus":"Prerequisites checkpoint: are you actually ready for React? Self-assess, review, rest.","kind":"review"}]},{"week":6,"phase":"beginner","label":"Week 6","theme":"JSX, Components & Props","days":[{"day":36,"focus":"Why React — the component mental model. Set up your first project with Vite (Create React App is deprecated).","kind":"learn"},{"day":37,"focus":"JSX — syntax rules, embedding JavaScript expressions, and why it isn't HTML.","kind":"learn"},{"day":38,"focus":"Components — function components, and composing components together.","kind":"learn"},{"day":39,"focus":"Props — passing data down, and default values.","kind":"learn"},{"day":40,"focus":"Styling in React — a quick survey of CSS Modules vs. plain CSS vs. inline styles; pick one to start.","kind":"learn"},{"day":41,"focus":"Build & apply: a static component-based UI (product or profile cards) using only props.","kind":"build"},{"day":42,"focus":"Review & rest: rebuild this week's components from memory; journal.","kind":"review"}]},{"week":7,"phase":"beginner","label":"Week 7","theme":"State & Events","days":[{"day":43,"focus":"useState — the mental model of state, and updating it correctly.","kind":"learn"},{"day":44,"focus":"Event handling — onClick, onChange, onSubmit, and passing handlers as props.","kind":"learn"},{"day":45,"focus":"Conditional rendering — &&, ternaries, and early returns.","kind":"learn"},{"day":46,"focus":"Rendering lists — .map(), and why the `key` prop actually matters.","kind":"learn"},{"day":47,"focus":"Forms — controlled inputs, and handling multiple fields at once.","kind":"learn"},{"day":48,"focus":"Build & apply: an interactive Todo List — add, remove, toggle, and filter tasks with useState.","kind":"build"},{"day":49,"focus":"Review & rest: Codevolution's state & events videos for anything shaky; journal.","kind":"review"}]},{"week":8,"phase":"beginner","label":"Week 8","theme":"Effects & Composition","days":[{"day":50,"focus":"useEffect — the mental model: synchronizing with an external system.","kind":"learn"},{"day":51,"focus":"useEffect dependency arrays — common bugs: infinite loops and stale closures.","kind":"learn"},{"day":52,"focus":"Fetching data in a component — loading, error, and success states.","kind":"learn"},{"day":53,"focus":"Lifting state up — sharing state between sibling components.","kind":"learn"},{"day":54,"focus":"Component composition — the `children` prop and compound layout patterns.","kind":"learn"},{"day":55,"focus":"Build & apply: a “GitHub User Search” app that fetches and displays real API data.","kind":"build"},{"day":56,"focus":"Review & rest: journal on the difference between props and state, in your own words.","kind":"review"}]},{"week":9,"phase":"beginner","label":"Week 9","theme":"Beginner Capstone","days":[{"day":57,"focus":"Planning your capstone — a multi-view app (recipe finder or movie search app).","kind":"learn"},{"day":58,"focus":"Capstone build, day 1 — component structure and static layout.","kind":"build"},{"day":59,"focus":"Capstone build, day 2 — wiring up state and events.","kind":"build"},{"day":60,"focus":"Capstone build, day 3 — API integration with loading/error states.","kind":"build"},{"day":61,"focus":"Capstone build, day 4 — styling pass and responsiveness.","kind":"build"},{"day":62,"focus":"Capstone build, day 5 — polish, deploy to Vercel or Netlify, write a README.","kind":"build"},{"day":63,"focus":"Beginner Phase checkpoint — self-assess against the criteria, then rest.","kind":"review"}]},{"week":10,"phase":"intermediate","label":"Week 10","theme":"More Hooks","days":[{"day":64,"focus":"useRef — accessing DOM nodes and persisting values without triggering re-renders.","kind":"learn"},{"day":65,"focus":"useContext — avoiding prop drilling by creating a theme or auth context.","kind":"learn"},{"day":66,"focus":"useReducer — when state logic gets complex enough to need it.","kind":"learn"},{"day":67,"focus":"Combining useContext + useReducer — a simple global store pattern.","kind":"learn"},{"day":68,"focus":"The Rules of Hooks — why they exist, and the mistakes that break them.","kind":"learn"},{"day":69,"focus":"Build & apply: add a dark/light theme toggle to your capstone using Context.","kind":"build"},{"day":70,"focus":"Review & rest: journal on when you'd reach for each hook.","kind":"review"}]},{"week":11,"phase":"intermediate","label":"Week 11","theme":"Custom Hooks & Routing","days":[{"day":71,"focus":"Writing your first custom hook — extracting reusable logic out of a component.","kind":"learn"},{"day":72,"focus":"Custom hooks in practice — useFetch, useLocalStorage, useDebounce.","kind":"learn"},{"day":73,"focus":"React Router — routes, links, and nested routes.","kind":"learn"},{"day":74,"focus":"React Router — dynamic routes, URL params, and programmatic navigation.","kind":"learn"},{"day":75,"focus":"Protected routes & layouts — building a real multi-page app shell.","kind":"learn"},{"day":76,"focus":"Build & apply: convert your capstone into a multi-page app with React Router.","kind":"build"},{"day":77,"focus":"Review & rest: journal on client-side vs. server-side routing.","kind":"review"}]},{"week":12,"phase":"intermediate","label":"Week 12","theme":"Data Fetching & Forms at Scale","days":[{"day":78,"focus":"The problem with useEffect for data fetching — race conditions, caching, refetching.","kind":"learn"},{"day":79,"focus":"TanStack Query — queries, caching, and automatic refetching.","kind":"learn"},{"day":80,"focus":"TanStack Query — mutations, invalidation, and optimistic updates.","kind":"learn"},{"day":81,"focus":"Forms at scale — React Hook Form basics.","kind":"learn"},{"day":82,"focus":"Form validation — schema validation (Zod) with React Hook Form.","kind":"learn"},{"day":83,"focus":"Build & apply: rebuild your capstone's data layer using TanStack Query.","kind":"build"},{"day":84,"focus":"Review & rest: benchmark the old vs. new data-fetching approach; journal.","kind":"review"}]},{"week":13,"phase":"intermediate","label":"Week 13","theme":"Global State with Zustand","days":[{"day":85,"focus":"Why Context isn't always enough — the re-render cost of naive global state.","kind":"learn"},{"day":86,"focus":"Zustand — creating a store, reading and updating state.","kind":"learn"},{"day":87,"focus":"Zustand in practice — a shopping-cart or multi-step form store.","kind":"learn"},{"day":88,"focus":"The 2026 state decision tree — server state vs. URL state vs. local state vs. global store.","kind":"learn"},{"day":89,"focus":"Build & apply: add a Zustand-powered cart or favorites feature to your capstone.","kind":"build"},{"day":90,"focus":"Build & apply: polish the feature and handle edge cases (empty states, persistence).","kind":"build"},{"day":91,"focus":"Review & rest: journal on which state belonged where, and why.","kind":"review"}]},{"week":14,"phase":"intermediate","label":"Week 14","theme":"Testing Your Components","days":[{"day":92,"focus":"Why test components — behavior vs. implementation testing.","kind":"learn"},{"day":93,"focus":"Vitest + React Testing Library — setup.","kind":"learn"},{"day":94,"focus":"Writing your first component test — render, screen, getByRole.","kind":"learn"},{"day":95,"focus":"Testing user interactions — userEvent, and testing forms.","kind":"learn"},{"day":96,"focus":"Mocking API calls in tests — MSW (Mock Service Worker) basics.","kind":"learn"},{"day":97,"focus":"Build & apply: write a real test suite for your capstone's core components.","kind":"build"},{"day":98,"focus":"Review & rest: journal on what testing changed about how you write components.","kind":"review"}]},{"week":15,"phase":"intermediate","label":"Week 15","theme":"Intermediate Capstone","days":[{"day":99,"focus":"Planning the Intermediate Capstone — a notes or storefront app with routing, state, and real data.","kind":"learn"},{"day":100,"focus":"Capstone build, day 1 — routing and layout shell.","kind":"build"},{"day":101,"focus":"Capstone build, day 2 — data fetching with TanStack Query.","kind":"build"},{"day":102,"focus":"Capstone build, day 3 — global state with Zustand and forms with React Hook Form.","kind":"build"},{"day":103,"focus":"Capstone build, day 4 — tests for the core user flows.","kind":"build"},{"day":104,"focus":"Capstone build, day 5 — polish, deploy, and write documentation.","kind":"build"},{"day":105,"focus":"Intermediate Phase checkpoint — self-assess against the criteria, then rest.","kind":"review"}]},{"week":16,"phase":"advanced","label":"Week 16","theme":"Performance","days":[{"day":106,"focus":"Why components re-render — understanding React's rendering model.","kind":"learn"},{"day":107,"focus":"React.memo, useMemo, useCallback — what they actually do (and when they don't help).","kind":"learn"},{"day":108,"focus":"The React Compiler — how it reduces the need for manual memoization.","kind":"learn"},{"day":109,"focus":"Code-splitting — React.lazy, Suspense, and route-based splitting.","kind":"learn"},{"day":110,"focus":"Profiling — the React DevTools Profiler, and finding real bottlenecks.","kind":"learn"},{"day":111,"focus":"Build & apply: profile your Intermediate capstone and fix a real performance issue.","kind":"build"},{"day":112,"focus":"Review & rest: document before/after profiler results; journal.","kind":"review"}]},{"week":17,"phase":"advanced","label":"Week 17","theme":"TypeScript with React","days":[{"day":113,"focus":"Why TypeScript — the pitch, and setting it up in a Vite + React project.","kind":"learn"},{"day":114,"focus":"Typing props, state, and event handlers.","kind":"learn"},{"day":115,"focus":"Typing hooks — useState, useReducer, and custom hooks with generics.","kind":"learn"},{"day":116,"focus":"Typing API responses — interfaces, type narrowing, and avoiding `any`.","kind":"learn"},{"day":117,"focus":"Common TypeScript + React patterns and pitfalls.","kind":"learn"},{"day":118,"focus":"Build & apply: migrate a portion of your capstone to TypeScript.","kind":"build"},{"day":119,"focus":"Review & rest: journal on what TypeScript caught that plain JS wouldn't have.","kind":"review"}]},{"week":18,"phase":"advanced","label":"Week 18","theme":"Advanced Component Patterns","days":[{"day":120,"focus":"Compound components — building a flexible, composable API (like a custom `<Tabs>`).","kind":"learn"},{"day":121,"focus":"Render props and the historical context of HOCs — recognizing these patterns in libraries you use.","kind":"learn"},{"day":122,"focus":"Portals — rendering outside the normal component tree (modals, tooltips).","kind":"learn"},{"day":123,"focus":"Error boundaries — catching component errors gracefully.","kind":"learn"},{"day":124,"focus":"Suspense for data — the modern data-fetching mental model.","kind":"learn"},{"day":125,"focus":"Build & apply: build a reusable, compound-component UI piece (Tabs, Accordion, or Modal).","kind":"build"},{"day":126,"focus":"Review & rest: journal on API design — what makes a component nice to use?","kind":"review"}]},{"week":19,"phase":"advanced","label":"Week 19","theme":"Accessibility & Animation","days":[{"day":127,"focus":"Accessibility fundamentals — semantic HTML in React, and ARIA when (and when not) to use it.","kind":"learn"},{"day":128,"focus":"Keyboard navigation & focus management in interactive components.","kind":"learn"},{"day":129,"focus":"Testing accessibility — axe, Lighthouse, and screen-reader basics.","kind":"learn"},{"day":130,"focus":"Animation — Framer Motion fundamentals (or CSS transitions/keyframes if you prefer no dependency).","kind":"learn"},{"day":131,"focus":"Micro-interactions — polishing state transitions and loading states.","kind":"learn"},{"day":132,"focus":"Build & apply: audit your capstone for accessibility issues and fix them; add tasteful animation.","kind":"build"},{"day":133,"focus":"Review & rest: journal on the gap between “looks done” and “is actually usable.”","kind":"review"}]},{"week":20,"phase":"advanced","label":"Week 20","theme":"Next.js Fundamentals","days":[{"day":134,"focus":"Why a framework — what Next.js gives you over plain React + Vite.","kind":"learn"},{"day":135,"focus":"The App Router — file-based routing, layouts, and pages.","kind":"learn"},{"day":136,"focus":"Server Components vs. Client Components — the mental model shift.","kind":"learn"},{"day":137,"focus":"Data fetching in Server Components — no more useEffect for initial data.","kind":"learn"},{"day":138,"focus":"Server Actions — handling forms and mutations without a separate API.","kind":"learn"},{"day":139,"focus":"Build & apply: rebuild a piece of your capstone as a Next.js App Router project.","kind":"build"},{"day":140,"focus":"Review & rest: journal on when you'd reach for Next.js vs. plain React + Vite.","kind":"review"}]},{"week":21,"phase":"advanced","label":"Week 21","theme":"Advanced Capstone","days":[{"day":141,"focus":"Planning the Advanced Capstone — a TypeScript + Next.js app with real data.","kind":"learn"},{"day":142,"focus":"Capstone build, day 1 — App Router structure, layouts, Server Components.","kind":"build"},{"day":143,"focus":"Capstone build, day 2 — Server Actions and forms.","kind":"build"},{"day":144,"focus":"Capstone build, day 3 — client interactivity, performance-conscious client components.","kind":"build"},{"day":145,"focus":"Capstone build, day 4 — accessibility pass and tests.","kind":"build"},{"day":146,"focus":"Capstone build, day 5 — deploy to Vercel, document the architecture.","kind":"build"},{"day":147,"focus":"Advanced Phase checkpoint — self-assess against the criteria, then rest.","kind":"review"}]},{"week":22,"phase":"mastery","label":"Week 22","theme":"Full-Stack Next.js","days":[{"day":148,"focus":"Connecting a database — Prisma or Drizzle ORM with Next.js Server Components/Actions.","kind":"learn"},{"day":149,"focus":"Authentication — session/JWT-based auth in a Next.js app (or a library like Auth.js).","kind":"learn"},{"day":150,"focus":"File uploads and handling real user data safely.","kind":"learn"},{"day":151,"focus":"Environment variables, secrets, and deployment configuration.","kind":"learn"},{"day":152,"focus":"API design within Next.js — Route Handlers for cases Server Actions don't cover.","kind":"learn"},{"day":153,"focus":"Build & apply: add a database-backed feature (comments, likes, saved items) to your Advanced capstone.","kind":"build"},{"day":154,"focus":"Review & rest: journal on what “full-stack” actually meant in practice.","kind":"review"}]},{"week":23,"phase":"mastery","label":"Week 23","theme":"React Internals & Deep Understanding","days":[{"day":155,"focus":"The Virtual DOM — what it is, and the common misconceptions about it.","kind":"learn"},{"day":156,"focus":"Reconciliation & the Fiber architecture — a conceptual walkthrough of how React decides what to update.","kind":"learn"},{"day":157,"focus":"The render phase vs. the commit phase.","kind":"learn"},{"day":158,"focus":"How hooks actually work under the hood (the linked-list mental model).","kind":"learn"},{"day":159,"focus":"Reading React's own source and RFCs — building the habit of going to the primary source.","kind":"learn"},{"day":160,"focus":"Build & apply: write a short explainer of how React re-renders, in your own words.","kind":"build"},{"day":161,"focus":"Review & rest: journal on how this changes the way you'll debug future issues.","kind":"review"}]},{"week":24,"phase":"mastery","label":"Week 24","theme":"Design Systems & Production Readiness","days":[{"day":162,"focus":"Design systems — tokens, component libraries, and consistency at scale.","kind":"learn"},{"day":163,"focus":"Building a small design system — buttons, inputs, and layout primitives with variants.","kind":"learn"},{"day":164,"focus":"Monitoring & error tracking in production, conceptually (Sentry-style tooling).","kind":"learn"},{"day":165,"focus":"Web performance — Core Web Vitals: what they measure and how to improve them.","kind":"learn"},{"day":166,"focus":"CI/CD for frontend — running tests and lint automatically on every push.","kind":"learn"},{"day":167,"focus":"Build & apply: set up CI (GitHub Actions) for your Mastery capstone repo.","kind":"build"},{"day":168,"focus":"Review & rest: journal on what “production-ready” means to you now.","kind":"review"}]},{"week":25,"phase":"mastery","label":"Week 25","theme":"Open Source & Specialization","days":[{"day":169,"focus":"How to read a large, unfamiliar React codebase efficiently.","kind":"learn"},{"day":170,"focus":"Finding a real open-source issue to work on in the React/Next.js ecosystem.","kind":"learn"},{"day":171,"focus":"Writing your first real PR — tests, docs, and style conformance.","kind":"learn"},{"day":172,"focus":"Choosing a specialization angle — product engineering, design systems, or performance/DX tooling.","kind":"learn"},{"day":173,"focus":"Specialization deep-dive day, based on your choice.","kind":"learn"},{"day":174,"focus":"Build & apply: submit a real pull request to an open-source React-ecosystem project.","kind":"build"},{"day":175,"focus":"Review & rest: journal on what a “real” codebase taught you.","kind":"review"}]},{"week":26,"phase":"mastery","label":"Week 26","theme":"Mastery Capstone, Portfolio & What's Next","days":[{"day":176,"focus":"Finalize your Mastery Capstone scope — a full-stack, production-grade app idea.","kind":"learn"},{"day":177,"focus":"Capstone build, day 1.","kind":"build"},{"day":178,"focus":"Capstone build, day 2.","kind":"build"},{"day":179,"focus":"Capstone build, day 3 — deploy, monitor, document.","kind":"build"},{"day":180,"focus":"Build your portfolio site (in React/Next.js, naturally) showcasing your best 3–4 projects.","kind":"build"},{"day":181,"focus":"Interview prep — common React interview questions, and explaining your capstone out loud.","kind":"learn"},{"day":182,"focus":"Mastery checkpoint & graduation — full self-assessment, a public write-up, and your next 90-day goal.","kind":"review"}]}],"quick_refs":[{"title":"React Docs","url":"https://react.dev/"},{"title":"MDN Web Docs","url":"https://developer.mozilla.org/"},{"title":"Next.js Docs","url":"https://nextjs.org/docs"},{"title":"Vite","url":"https://vite.dev/"},{"title":"TypeScript Handbook","url":"https://www.typescriptlang.org/docs/handbook/intro.html"},{"title":"React Router","url":"https://reactrouter.com/"},{"title":"TanStack Query","url":"https://tanstack.com/query/latest"},{"title":"Zustand","url":"https://github.com/pmndrs/zustand"},{"title":"Vitest","url":"https://vitest.dev/"},{"title":"React Testing Library","url":"https://testing-library.com/docs/react-testing-library/intro/"},{"title":"web.dev (Performance)","url":"https://web.dev/"},{"title":"Vercel Docs","url":"https://vercel.com/docs"}]}</script>
+<script>
+(function(){
+"use strict";
+
+const DATA = JSON.parse(document.getElementById('roadmap-data').textContent);
+const PHASES = DATA.phases;
+const WEEKS = DATA.weeks;
+const STATS = DATA.stats;
+const QUICK_REFS = DATA.quick_refs;
+const KIND_LABEL = { learn:'Learn', build:'Build', review:'Review' };
+const PROGRESS_KEY = 'python-ai-roadmap-progress-v1';
+
+let progress = { days:{}, theme:'dark' };
+const memoryFallback = {};
+
+function escapeHtml(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ---------------- storage ----------------
+   Tries, in order: (1) Claude.ai artifact key-value storage, if this page happens
+   to be previewed there, (2) localStorage, which is what actually persists progress
+   once this is deployed as a real site (e.g. GitHub Pages), (3) an in-memory object
+   as a last-resort fallback so the page never breaks even in locked-down contexts. */
+async function storageGet(key){
+  try{
+    if (window.storage && typeof window.storage.get === 'function'){
+      const r = await window.storage.get(key, false);
+      return r ? r.value : null;
+    }
+  }catch(e){ /* not available in this context — fall through */ }
+  try{
+    const v = window.localStorage.getItem(key);
+    if (v !== null) return v;
+  }catch(e){ /* localStorage blocked (private mode, sandboxed iframe, etc.) */ }
+  return Object.prototype.hasOwnProperty.call(memoryFallback,key) ? memoryFallback[key] : null;
+}
+async function storageSet(key, value){
+  memoryFallback[key] = value;
+  try{
+    if (window.storage && typeof window.storage.set === 'function'){
+      await window.storage.set(key, value, false);
+      return;
+    }
+  }catch(e){ /* fall through */ }
+  try{
+    window.localStorage.setItem(key, value);
+  }catch(e){ /* at least it's saved in memory for this session */ }
+}
+let saveTimer = null;
+function persist(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=> storageSet(PROGRESS_KEY, JSON.stringify(progress)), 250);
+}
+async function loadProgress(){
+  const raw = await storageGet(PROGRESS_KEY);
+  if (raw){ try{ const p = JSON.parse(raw); if(p && typeof p==='object'){ progress = p; } }catch(e){} }
+  if (!progress.days) progress.days = {};
+  if (!progress.theme) progress.theme = 'dark';
+}
+
+/* ---------------- progress math ---------------- */
+function phaseDays(phaseId){ return WEEKS.filter(w=>w.phase===phaseId).flatMap(w=>w.days); }
+function phasePct(phaseId){
+  const days = phaseDays(phaseId);
+  const done = days.filter(d=>progress.days[d.day]).length;
+  return days.length ? Math.round((done/days.length)*100) : 0;
+}
+function overallPct(){
+  const total = STATS.total_days;
+  const done = Object.values(progress.days).filter(Boolean).length;
+  return total ? Math.round((done/total)*100) : 0;
+}
+function currentPhaseId(){
+  for (const p of PHASES){ if (phasePct(p.id) < 100) return p.id; }
+  return PHASES[PHASES.length-1].id;
+}
+
+/* ---------------- render: stat row ---------------- */
+function renderStats(){
+  const items = [
+    [STATS.total_days, 'Days'],
+    [STATS.total_weeks, 'Weeks'],
+    [STATS.total_phases, 'Phases'],
+    [STATS.total_projects, 'Portfolio Projects'],
+  ];
+  document.getElementById('statRow').innerHTML = items.map(([n,l])=>
+    `<div class="stat"><div class="num mono">${n}</div><div class="lbl">${l}</div></div>`).join('');
+  document.getElementById('heroSub').textContent =
+    `Starts from zero — no HTML/CSS/JS assumed — then takes you through React the right way: components, hooks, routing, real data, TypeScript, Next.js, and production. Curated with the best YouTube channels and official docs at every step.`;
+  document.getElementById('heroPace').textContent = STATS.pace_note;
+}
+
+/* ---------------- render: quick refs ---------------- */
+function renderQuickRefs(){
+  const el = document.getElementById('quickrefs');
+  el.innerHTML = `<div class="quickref-label">Bookmark these — official docs & tools you'll use constantly</div>` +
+    QUICK_REFS.map(r=>`<a class="qr-pill" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>`).join('');
+}
+
+/* ---------------- render: header nav ---------------- */
+function renderHeaderNav(){
+  const el = document.getElementById('headerNav');
+  el.innerHTML = PHASES.map(p=>`<button class="nav-pill" data-nav="${p.id}">${p.num}. ${escapeHtml(p.name)}</button>`).join('');
+  el.querySelectorAll('.nav-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.getElementById('phase-'+btn.dataset.nav).scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+}
+function updateHeaderNavCurrent(){
+  const cur = currentPhaseId();
+  document.querySelectorAll('.nav-pill').forEach(btn=>{
+    btn.classList.toggle('is-current', btn.dataset.nav===cur);
+  });
+}
+
+/* ---------------- render: trail map ---------------- */
+const CAMP_POINTS = [
+  {x:70,  y:318},
+  {x:335, y:214},
+  {x:600, y:262},
+  {x:865, y:126},
+  {x:1128, y:56},
+];
+const TRAIL_D = `M${CAMP_POINTS[0].x},${CAMP_POINTS[0].y} ` +
+  `C 175,270 240,180 ${CAMP_POINTS[1].x},${CAMP_POINTS[1].y} ` +
+  `C 430,250 500,300 ${CAMP_POINTS[2].x},${CAMP_POINTS[2].y} ` +
+  `C 700,222 760,150 ${CAMP_POINTS[3].x},${CAMP_POINTS[3].y} ` +
+  `C 960,100 1030,80 ${CAMP_POINTS[4].x},${CAMP_POINTS[4].y}`;
+
+function renderContourBg(){
+  const rows = [80,160,240,320,400];
+  const paths = rows.map((y,i)=>{
+    const amp = 14 + i*3;
+    return `<path d="M0,${y} C 200,${y-amp} 350,${y+amp} 550,${y} S 900,${y-amp} 1200,${y}" fill="none" stroke="var(--contour)" stroke-width="1.5"/>`;
+  }).join('');
+  document.getElementById('contourBg').innerHTML = paths;
+}
+
+function trailNodeClass(p){
+  const pct = phasePct(p.id);
+  if (pct>=100) return 'is-complete';
+  if (p.id===currentPhaseId()) return 'is-current';
+  return 'is-upcoming';
+}
+
+function renderTrailMap(){
+  const svg = document.getElementById('trailmap');
+  const nodes = PHASES.map((p,i)=>{
+    const pt = CAMP_POINTS[i];
+    const labelAbove = i%2===0;
+    const ty1 = labelAbove ? pt.y-30 : pt.y+38;
+    const ty2 = labelAbove ? pt.y-16 : pt.y+52;
+    const ty3 = labelAbove ? pt.y-44 : pt.y+66;
+    const anchor = i===0 ? 'start' : (i===4 ? 'end' : 'middle');
+    return `
+    <g class="trail-node ${trailNodeClass(p)}" data-node="${p.id}" tabindex="0" role="button" aria-label="${escapeHtml(p.name)} phase">
+      <circle class="pulse" cx="${pt.x}" cy="${pt.y}" r="15" fill="none" stroke="var(--gold)" stroke-width="2"></circle>
+      <circle class="ring" cx="${pt.x}" cy="${pt.y}" r="13" stroke-width="2.5"></circle>
+      <text class="camp-pct" x="${pt.x}" y="${pt.y+4}" text-anchor="middle">${phasePct(p.id)}%</text>
+      <text class="camp-name" x="${pt.x}" y="${ty1}" text-anchor="${anchor}">${escapeHtml(p.camp)}</text>
+      <text class="camp-days mono" x="${pt.x}" y="${ty2}" text-anchor="${anchor}">Day ${p.day_start}–${p.day_end}</text>
+    </g>`;
+  }).join('');
+
+  svg.innerHTML = `
+    <path class="trail-path-bg" d="${TRAIL_D}"></path>
+    <path class="trail-path-fg" id="trailFg" d="${TRAIL_D}"></path>
+    ${nodes}
+    <g class="trail-marker" id="trailMarker">
+      <circle r="6.5"></circle>
+    </g>
+  `;
+
+  svg.querySelectorAll('.trail-node').forEach(g=>{
+    const go = ()=> document.getElementById('phase-'+g.dataset.node).scrollIntoView({behavior:'smooth', block:'start'});
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } });
+  });
+
+  updateTrailProgress();
+}
+
+function updateTrailProgress(){
+  const fg = document.getElementById('trailFg');
+  const marker = document.getElementById('trailMarker');
+  const frac = Math.min(1, overallPct()/100);
+  // SVG path geometry APIs (getTotalLength/getPointAtLength) aren't implemented
+  // in every sandboxed renderer — degrade gracefully rather than break the page.
+  try{
+    if (fg){
+      const len = fg.getTotalLength();
+      fg.style.strokeDasharray = String(len);
+      fg.style.strokeDashoffset = String(len * (1-frac));
+      if (marker && typeof fg.getPointAtLength === 'function'){
+        const pt = fg.getPointAtLength(len*frac);
+        marker.setAttribute('transform', `translate(${pt.x},${pt.y})`);
+      }
+    }
+  }catch(e){
+    if (fg) fg.style.opacity = frac > 0 ? '1' : '0';
+    if (marker) marker.style.display = 'none';
+  }
+  PHASES.forEach(p=>{
+    const g = document.querySelector(`.trail-node[data-node="${p.id}"]`);
+    if (!g) return;
+    g.classList.remove('is-complete','is-current','is-upcoming');
+    g.classList.add(trailNodeClass(p));
+    const pctText = g.querySelector('.camp-pct');
+    if (pctText) pctText.textContent = phasePct(p.id) + '%';
+  });
+}
+
+/* ---------------- render: phases ---------------- */
+function renderResourceCard(r){
+  return `<a class="res-card" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">
+    <span class="res-title">${escapeHtml(r.title)}</span>
+    <span class="res-creator">${escapeHtml(r.creator)}</span>
+  </a>`;
+}
+function renderProjectCard(pr, i){
+  return `<div class="proj-card">
+    <span class="proj-tag">Project ${i+1}</span>
+    <h4>${escapeHtml(pr.title)}</h4>
+    <p>${escapeHtml(pr.desc)}</p>
+  </div>`;
+}
+function renderDay(d){
+  const checked = !!progress.days[d.day];
+  return `<label class="day-row ${checked?'is-done':''}" data-day="${d.day}">
+    <input type="checkbox" class="day-check" data-day="${d.day}" ${checked?'checked':''} aria-label="Mark day ${d.day} complete">
+    <span class="day-num mono">Day ${d.day}</span>
+    <span class="day-focus">${escapeHtml(d.focus)}</span>
+    <span class="day-kind kind-${d.kind}">${KIND_LABEL[d.kind]}</span>
+  </label>`;
+}
+function renderWeek(w, openFirst){
+  const days = w.days;
+  const dayRange = `Day ${days[0].day}\u2013${days[days.length-1].day}`;
+  return `<div class="week ${openFirst?'is-open':''}" data-week="${w.week}">
+    <button class="week-header" data-week-toggle="${w.week}" aria-expanded="${openFirst?'true':'false'}">
+      <span class="week-num mono">${escapeHtml(w.label)}</span>
+      <span class="week-theme">${escapeHtml(w.theme)}</span>
+      <span class="week-range mono">${dayRange}</span>
+      <span class="week-pct mono" data-week-pct="${w.week}">0%</span>
+      <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="week-body" data-week-body="${w.week}">
+      ${days.map(renderDay).join('')}
+    </div>
+  </div>`;
+}
+function renderPhase(p, idx){
+  const weeks = WEEKS.filter(w=>w.phase===p.id);
+  return `
+  <section class="phase" id="phase-${p.id}" data-phase="${p.id}">
+    <div class="phase-head">
+      <div class="phase-badge mono">0${p.num}</div>
+      <div class="phase-titles">
+        <div class="phase-camp">Camp — ${escapeHtml(p.camp)}</div>
+        <h2>${escapeHtml(p.name)}</h2>
+        <p class="phase-tagline">${escapeHtml(p.tagline)}</p>
+      </div>
+      <div class="phase-meta">
+        <span class="range">Day ${p.day_start}\u2013${p.day_end} \u00b7 ${escapeHtml(p.time_commitment)}</span>
+        <span class="phase-progress-pill"><span class="bar"><span data-phase-bar="${p.id}"></span></span><span data-phase-pct="${p.id}">0%</span></span>
+      </div>
+    </div>
+
+    <div class="phase-overview">
+      <div class="panel">
+        <h3>Key Concepts</h3>
+        <ul class="concept-list">${p.concepts.map(c=>`<li>${escapeHtml(c)}</li>`).join('')}</ul>
+      </div>
+      <div class="panel">
+        <h3>Top 5 Resources</h3>
+        <div class="res-grid">${p.resources.map(renderResourceCard).join('')}</div>
+      </div>
+    </div>
+
+    <div class="proj-grid">${p.projects.map(renderProjectCard).join('')}</div>
+
+    <div class="checkpoint">
+      <span class="cp-label">Checkpoint — are you ready to move on?</span>
+      <p>${escapeHtml(p.checkpoint)}</p>
+    </div>
+
+    <div class="weeks">${weeks.map((w,i)=>renderWeek(w, idx===0 && i===0)).join('')}</div>
+  </section>`;
+}
+function renderPhases(){
+  document.getElementById('phasesRoot').innerHTML = PHASES.map(renderPhase).join('');
+}
+
+/* ---------------- update progress UI everywhere ---------------- */
+function updateAllProgressUI(){
+  const op = overallPct();
+  document.getElementById('overallPct').textContent = op;
+  document.getElementById('overallBar').style.width = op + '%';
+
+  PHASES.forEach(p=>{
+    const pct = phasePct(p.id);
+    const bar = document.querySelector(`[data-phase-bar="${p.id}"]`);
+    const pctEl = document.querySelector(`[data-phase-pct="${p.id}"]`);
+    if (bar) bar.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '%';
+  });
+
+  WEEKS.forEach(w=>{
+    const done = w.days.filter(d=>progress.days[d.day]).length;
+    const pct = Math.round((done/w.days.length)*100);
+    const el = document.querySelector(`[data-week-pct="${w.week}"]`);
+    if (el) el.textContent = pct + '%';
+  });
+
+  updateTrailProgress();
+  updateHeaderNavCurrent();
+}
+
+/* ---------------- event wiring ---------------- */
+function wireEvents(){
+  document.getElementById('phasesRoot').addEventListener('change', (e)=>{
+    if (!e.target.classList.contains('day-check')) return;
+    const day = e.target.dataset.day;
+    progress.days[day] = e.target.checked;
+    e.target.closest('.day-row').classList.toggle('is-done', e.target.checked);
+    persist();
+    updateAllProgressUI();
+  });
+
+  document.getElementById('phasesRoot').addEventListener('click', (e)=>{
+    const btn = e.target.closest('[data-week-toggle]');
+    if (!btn) return;
+    const week = btn.closest('.week');
+    const open = week.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    if (!confirm('Reset all checked-off days? This cannot be undone.')) return;
+    progress.days = {};
+    persist();
+    document.querySelectorAll('.day-check').forEach(cb=>{ cb.checked=false; cb.closest('.day-row').classList.remove('is-done'); });
+    updateAllProgressUI();
+  });
+
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    progress.theme = next;
+    persist();
+    setThemeIcon(next);
+    renderContourBg();
+  });
+}
+
+function setThemeIcon(theme){
+  const icon = document.getElementById('themeIcon');
+  if (theme==='dark'){
+    icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  } else {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+}
+
+/* ---------------- init ---------------- */
+async function init(){
+  try{
+    await loadProgress();
+    document.documentElement.setAttribute('data-theme', progress.theme);
+    setThemeIcon(progress.theme);
+
+    renderStats();
+    renderContourBg();
+    renderHeaderNav();
+    renderTrailMap();
+    renderQuickRefs();
+    renderPhases();
+    wireEvents();
+    updateAllProgressUI();
+
+    if (typeof requestAnimationFrame === 'function'){
+      requestAnimationFrame(()=> updateTrailProgress());
+    } else {
+      updateTrailProgress();
+    }
+  }catch(err){
+    console.error('Roadmap init error:', err);
+  }finally{
+    const ls = document.getElementById('loadingScreen');
+    if (ls){
+      ls.classList.add('hide');
+      setTimeout(()=> ls.remove(), 350);
+    }
+  }
+}
+init();
+
+})();
+</script>
+</body>
+</html>
